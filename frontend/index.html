@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escalation Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Escalation Management</h1>
+    <div id="who" hidden><span id="whoami"></span> <button id="logout">Log out</button></div>
+  </header>
+  <main>
+    <p id="message" role="alert"></p>
+
+    <section id="auth" hidden>
+      <form id="login">
+        <h2>Log in</h2>
+        <label>Email <input name="email" type="email" required></label>
+        <label>Password <input name="password" type="password" required></label>
+        <button>Log in</button>
+      </form>
+      <form id="register">
+        <h2>Register</h2>
+        <label>Name <input name="name" required maxlength="80"></label>
+        <label>Email <input name="email" type="email" required></label>
+        <label>Password <input name="password" type="password" required minlength="8"></label>
+        <label>Role
+          <select name="role">
+            <option value="REPORTER">Reporter</option>
+            <option value="HANDLER">Handler</option>
+            <option value="ESCALATION_MANAGER">Escalation manager</option>
+          </select>
+        </label>
+        <label>Staff invite code (handler and manager only) <input name="invite_code"></label>
+        <button>Create account</button>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <form id="create" hidden>
+        <h2>Raise an issue</h2>
+        <label>Title <input name="title" required maxlength="150"></label>
+        <label>Description <textarea name="description" required maxlength="2000"></textarea></label>
+        <label>Severity
+          <select name="severity">
+            <option value="1">1 - Very low</option>
+            <option value="2">2 - Low</option>
+            <option value="3" selected>3 - Medium</option>
+            <option value="4">4 - High</option>
+            <option value="5">5 - Critical</option>
+          </select>
+        </label>
+        <button>Submit issue</button>
+      </form>
+      <div class="bar"><h2 id="list-title"></h2><button id="refresh">Refresh</button></div>
+      <div id="list"></div>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
