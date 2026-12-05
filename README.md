@@ -104,5 +104,6 @@ Frontend on Netlify:
 Do not use a host with a temporary filesystem for SQLite: data is lost on restart.
 
 ## Live links
-- Frontend: _add after deployment_
-- Backend: _add after deployment_
+- Frontend: https://escalation-system.netlify.app
+- Backend: https://dhanushroyyy.pythonanywhere.com
+- Backend health check: https://dhanushroyyy.pythonanywhere.com/api/health
